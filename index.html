@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENISIS IIT-NEET ACADEMY — IPUC AND IIPUC RESULTS SCORE CARD</title>
+<style>
+:root {
+  --primary:#123b72;
+  --primary2:#1d5aa6;
+  --accent:#f4b400;
+  --bg:#f3f6fb;
+  --card:#fff;
+  --text:#1d2939;
+  --muted:#667085;
+  --border:#d9e2ef;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;text-align:center;padding:30px 16px 26px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.header h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.5px}
+.header h2{margin:8px 0 4px;font-size:clamp(18px,3vw,25px)}
+.header p{margin:4px 0;opacity:.92}
+.container{max-width:980px;margin:28px auto;padding:0 16px}
+.search-card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 5px 22px rgba(20,45,80,.09);border:1px solid var(--border)}
+.search-title{font-size:20px;font-weight:700;margin-bottom:14px}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:220px;padding:14px 15px;border:1px solid #c8d3e1;border-radius:10px;font-size:16px;outline:none}
+input:focus{border-color:var(--primary2);box-shadow:0 0 0 3px rgba(29,90,166,.12)}
+button{padding:14px 20px;border:0;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer}
+.search-btn{background:var(--primary2);color:#fff}
+.print-btn{background:var(--accent);color:#1f2937}
+.reset-btn{background:#e9eef5;color:#344054}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+#result{margin-top:22px}
+.result-card{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 5px 22px rgba(20,45,80,.08)}
+.result-head{padding:20px;background:#f8fbff;border-bottom:1px solid var(--border)}
+.student-name{font-size:25px;font-weight:800;color:var(--primary);margin-bottom:6px}
+.meta{display:flex;gap:16px;flex-wrap:wrap;color:#475467;font-size:14px}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px}
+.stat{padding:15px;border-radius:12px;background:#f5f8fc;text-align:center;border:1px solid #e3eaf3}
+.stat strong{display:block;font-size:26px;color:var(--primary)}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.table-wrap{overflow-x:auto;padding:0 18px 20px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--border);text-align:center}
+th{background:var(--primary);color:#fff;font-size:13px}
+td:first-child{font-weight:700;text-align:left}
+.percent{font-weight:800;color:#087443}
+.error{padding:22px;text-align:center;background:#fff;border:1px solid var(--border);border-radius:14px;color:#b42318}
+.footer{text-align:center;color:#667085;font-size:13px;padding:28px 16px}
+@media(max-width:600px){
+  .summary{grid-template-columns:1fr}
+  .search-card{padding:16px}
+  .search-row button{width:100%}
+}
+@media print{
+  body{background:#fff}
+  .search-card,.footer{display:none!important}
+  .container{margin:0;max-width:none}
+  .result-card{box-shadow:none;border:1px solid #999}
+  .header{box-shadow:none;padding:16px}
+}
+</style>
+</head>
+<body>
+<header class="header">
+  <h1>GENISIS IIT-NEET ACADEMY</h1>
+  <h2>IPUC AND IIPUC RESULTS SCORE CARD</h2>
+</header>
+
+<main class="container">
+  <section class="search-card">
+    <div class="search-title">Search Student Result</div>
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="Enter Student Number or Student Name" autocomplete="off">
+      <button class="search-btn" onclick="searchResult()">Search</button>
+      <button class="print-btn" onclick="window.print()">Print</button>
+      <button class="reset-btn" onclick="resetSearch()">Reset</button>
+    </div>
+    <div class="note">
+      The supplied Excel file contains student numbers and names, but does not contain father mobile numbers.
+      Therefore this version searches using Student Number or Student Name.
+    </div>
+  </section>
+
+  <div id="result"></div>
+</main>
+
+<footer class="footer">GENISIS IIT-NEET ACADEMY · IPUC AND IIPUC RESULTS SCORE CARD</footer>
+
+<script>
+const results = [{"sl": "202701", "name": "VIJAY . P", "lang": "KAN", "language": 23, "english": 30, "physics": 32, "chemistry": 30, "maths": 39, "bio": "−", "cs": 32, "total": 186, "pct": 82.7, "stream": "PCMC / CS"}, {"sl": "202702", "name": "SUMEDHA .S", "lang": "KAN", "language": 37, "english": 37, "physics": 34, "chemistry": 27, "maths": 40, "bio": "−", "cs": 35, "total": 210, "pct": 93.3, "stream": "PCMC / CS"}, {"sl": "202703", "name": "CH.VENKATA SESHI KUMAR", "lang": "HIN", "language": 37, "english": 37, "physics": 34, "chemistry": 33, "maths": 37, "bio": "−", "cs": 34, "total": 212, "pct": 94.2, "stream": "PCMC / CS"}, {"sl": "202704", "name": "KARTHIK . G", "lang": "KAN", "language": 21, "english": 25, "physics": 20, "chemistry": 21, "maths": 24, "bio": "−", "cs": 22, "total": 133, "pct": 59.1, "stream": "PCMC / CS"}, {"sl": "202705", "name": "YASHASWINI", "lang": "SAN", "language": 39, "english": 38, "physics": 28, "chemistry": 32, "maths": 37, "bio": "−", "cs": 34, "total": 208, "pct": 92.4, "stream": "PCMC / CS"}, {"sl": "202706", "name": "P . JEEVAN", "lang": "HIN", "language": 27, "english": 28, "physics": 22, "chemistry": 21, "maths": 29, "bio": "−", "cs": 28, "total": 155, "pct": 68.9, "stream": "PCMC / CS"}, {"sl": "202707", "name": "TEJA . G", "lang": "KAN", "language": 30, "english": 27, "physics": 29, "chemistry": 26, "maths": 35, "bio": "−", "cs": 33, "total": 180, "pct": 80.0, "stream": "PCMC / CS"}, {"sl": "202708", "name": "RANJEETHA S", "lang": "KAN", "language": 20, "english": 25, "physics": 14, "chemistry": 21, "maths": 23, "bio": "−", "cs": 21, "total": 124, "pct": 55.1, "stream": "PCMC / CS"}, {"sl": "202709", "name": "VIRESH . A", "lang": "KAN", "language": 38, "english": 25, "physics": 17, "chemistry": 21, "maths": 26, "bio": "−", "cs": 22, "total": 149, "pct": 66.2, "stream": "PCMC / CS"}, {"sl": "202710", "name": "RAGHAVENDRA  . V", "lang": "KAN", "language": 26, "english": 25, "physics": 20, "chemistry": 27, "maths": 34, "bio": "−", "cs": 29, "total": 161, "pct": 71.6, "stream": "PCMC / CS"}, {"sl": "202711", "name": "ABHISHEK NARAYANA .R", "lang": "KAN", "language": 25, "english": 26, "physics": 20, "chemistry": 25, "maths": 29, "bio": "−", "cs": 22, "total": 147, "pct": 65.3, "stream": "PCMC / CS"}, {"sl": "202712", "name": "RACHANA  . S", "lang": "KAN", "language": 35, "english": 30, "physics": 26, "chemistry": 25, "maths": 38, "bio": "−", "cs": 34, "total": 188, "pct": 83.6, "stream": "PCMC / CS"}, {"sl": "202713", "name": "AMOGH C", "lang": "HIN", "language": 12, "english": 26, "physics": 9, "chemistry": 24, "maths": 29, "bio": 25, "cs": "—", "total": 125, "pct": 55.6, "stream": "PCMB / BIO"}, {"sl": "202714", "name": "RESHMA P", "lang": "KAN", "language": 24, "english": 23, "physics": 23, "chemistry": 20, "maths": 28, "bio": 32, "cs": "—", "total": 150, "pct": 66.7, "stream": "PCMB / BIO"}, {"sl": "202715", "name": "KEERTHAN . B", "lang": "KAN", "language": 30, "english": 25, "physics": 21, "chemistry": 27, "maths": 33, "bio": 25, "cs": "—", "total": 161, "pct": 71.6, "stream": "PCMB / BIO"}, {"sl": "202716", "name": "KISHAN . M", "lang": "KAN", "language": 34, "english": 29, "physics": 25, "chemistry": 23, "maths": 3, "bio": 31, "cs": "—", "total": 173, "pct": 76.9, "stream": "PCMB / BIO"}, {"sl": "202717", "name": "NISARGA . N", "lang": "KAN", "language": 21, "english": 22, "physics": 24, "chemistry": 20, "maths": 25, "bio": 30, "cs": "—", "total": 142, "pct": 63.1, "stream": "PCMB / BIO"}, {"sl": "202718", "name": "RESHMA P", "lang": "KAN", "language": 24, "english": 23, "physics": 23, "chemistry": 20, "maths": 28, "bio": 32, "cs": "—", "total": 150, "pct": 66.7, "stream": "PCMB / BIO"}];
+
+function clean(v) {
+  return String(v ?? "").trim();
+}
+
+function searchResult() {
+  const q = clean(document.getElementById("searchInput").value).toLowerCase();
+  const result = document.getElementById("result");
+
+  if (!q) {
+    result.innerHTML = '<div class="error">Please enter a Student Number or Student Name.</div>';
+    return;
+  }
+
+  const matches = results.filter(r =>
+    clean(r.sl).toLowerCase() === q ||
+    clean(r.name).toLowerCase().includes(q)
+  );
+
+  if (!matches.length) {
+    result.innerHTML = '<div class="error">No record found. Please check the Student Number or Student Name.</div>';
+    return;
+  }
+
+  if (matches.length > 1) {
+    result.innerHTML = matches.map((r, i) => renderCard(r, i + 1)).join("");
+  } else {
+    result.innerHTML = renderCard(matches[0]);
+  }
+}
+
+function renderCard(r, index) {
+  return `
+    <section class="result-card" style="margin-bottom:18px">
+      <div class="result-head">
+        <div class="student-name">${escapeHtml(r.name)}</div>
+        <div class="meta">
+          <span><b>Student No:</b> ${escapeHtml(r.sl)}</span>
+          <span><b>Language:</b> ${escapeHtml(r.lang)}</span>
+          <span><b>Stream:</b> ${escapeHtml(r.stream)}</span>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="stat"><strong>${escapeHtml(r.total)}</strong><span>Total Marks</span></div>
+        <div class="stat"><strong class="percent">${escapeHtml(r.pct)}%</strong><span>Percentage</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="text-align:left">Subject</th>
+              <th>Maximum</th>
+              <th>Marks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Language</td><td>40</td><td>${escapeHtml(r.language)}</td></tr>
+            <tr><td>English</td><td>40</td><td>${escapeHtml(r.english)}</td></tr>
+            <tr><td>Physics</td><td>35</td><td>${escapeHtml(r.physics)}</td></tr>
+            <tr><td>Chemistry</td><td>35</td><td>${escapeHtml(r.chemistry)}</td></tr>
+            <tr><td>Mathematics</td><td>40</td><td>${escapeHtml(r.maths)}</td></tr>
+            <tr><td>Biology / CS</td><td>35</td><td>${escapeHtml(r.bio)}</td></tr>
+            <tr><td>Computer Science</td><td>35</td><td>${escapeHtml(r.cs)}</td></tr>
+            <tr><td><b>Total</b></td><td><b>—</b></td><td><b>${escapeHtml(r.total)}</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+}
+
+function resetSearch() {
+  document.getElementById("searchInput").value = "";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("searchInput").focus();
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+document.getElementById("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") searchResult();
+});
+</script>
+</body>
+</html>
